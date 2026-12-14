@@ -46,7 +46,7 @@
 2. Run it. It finds the latest version, picks the right one for your PC (x64 or ARM64), checks that the download is intact and installs it. No admin rights needed.
 3. Start coding.
 
-To update, run `BrasaCodeSetup.exe` again: it always installs the newest version and keeps your settings and extensions.
+**It updates itself:** Brasa Code tells you when there is a new version and installs it, keeping your settings and extensions. After an update, a window tells you what is new, once. You can also check for updates in **Help > About**, or run `BrasaCodeSetup.exe` again, which always installs the newest version.
 
 <details>
 <summary>Prefer the full installer of a specific version?</summary>
@@ -59,7 +59,7 @@ Every version is on the [Releases](https://github.com/SifG22/brasa-code/releases
 To verify a download, compare the output of this PowerShell command with `SHA256SUMS.txt`:
 
 ```powershell
-Get-FileHash .\BrasaCodeSetup-x64-0.0.7.exe -Algorithm SHA256
+Get-FileHash .\BrasaCodeSetup-x64-0.15.3.exe -Algorithm SHA256
 ```
 </details>
 
@@ -73,9 +73,12 @@ Get-FileHash .\BrasaCodeSetup-x64-0.0.7.exe -Algorithm SHA256
 | 🔒 **Private by default** | Telemetry, experiments, crash reports and surveys are off. Nothing is sent anywhere unless you ask for it. |
 | 🙅 **No account needed** | No sign-in prompts and no account menu. GitHub sign-in is only used when *you* push or clone with Git. |
 | ▶️ **Run your code in one click** | C, C++, Python, JavaScript, Java, Go, Rust, C# and more. If a compiler is missing, Brasa offers to install it for free. |
+| 🤖 **AI if you want it, and your own** | Brasa Code does not sell AI. It opens the assistant you already use (Claude Code, Codex, Gemini CLI, OpenCode, Qwen Code or Aider) next to your code, and adds completions from a model that runs on your PC, free and offline. |
 | 🩺 **Errors explained** | The Errors panel tells you, in plain words, what each error means and how to fix it. No AI, no account. |
 | ⚡ **Saves you hours** | Auto save, fix & format on save, organized imports, paired tag renaming and spell checking, ready out of the box. |
 | 🏠 **Feels at home** | Import your settings, shortcuts, snippets and extensions from VS Code or Cursor in one click. |
+| 🎨 **Make it yours** | 15 themes, your own background image, pill or connected tabs, pixel icons and Brasita, the mascot that lives in the window. Everything can be changed or switched off. |
+| 🪶 **Light when it matters** | Light Mode uses less CPU and memory, ideal for laptops on battery and older computers. |
 | 🧩 **Huge extension library** | Thousands of free extensions from [Open VSX](https://open-vsx.org). |
 | 🌍 **8 languages** | The whole interface in English, Español, Français, Deutsch, Português (Brasil), 简体中文, 日本語 and Русский. |
 
@@ -89,10 +92,10 @@ Get-FileHash .\BrasaCodeSetup-x64-0.0.7.exe -Algorithm SHA256
 | Run code in one click, compiler installed for you | ✅ | With extensions | With extensions | With extensions |
 | Errors explained in plain words, without AI | ✅ | ❌ | ❌ | ❌ |
 | One-click import from VS Code **and** Cursor | ✅ | ❌ | From VS Code | From VS Code and Cursor |
-| Built-in AI assistant | ❌ Free extensions only | ✅ Copilot | ✅ | ✅ |
+| AI assistant | The one you already use, next to your code; free local completions | ✅ Copilot | ✅ Its own | ✅ Its own |
 | Extension library | Open VSX | Visual Studio Marketplace | Open VSX | Open VSX |
 
-Brasa Code is for people who want a fast, clean and private editor without subscriptions. If an AI agent writing code for you is what you need most, Cursor or Devin Desktop are built around that.
+Brasa Code is for people who want a fast, clean and private editor without subscriptions, and who would rather use the AI they already have than pay for another one. If you prefer an AI of the editor's own included in a subscription, Cursor or Devin Desktop are built around that.
 
 <sub>Prices and plans as of October 2026. Check each product's website for the latest details.</sub>
 
@@ -112,12 +115,34 @@ Press the ▶ button at the top right, or <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>N<
 
 - **Languages:** C, C++, Python, JavaScript, TypeScript, Java, Go, Rust, C#, PHP, Ruby, Lua, Perl, R, Dart, PowerShell, Batch and Shell.
 - **Multi-file programs:** in C and C++ the files in the same folder are compiled together, and only what changed is compiled again.
-- **Missing compiler?** Brasa notices and offers to install it for free in one click.
+- **Missing compiler?** Brasa notices, installs it for free and runs your file as soon as it is done, without pressing again. It also works on PCs without winget.
+- **Your project runs the same everywhere:** right-click a file → "Set as Main File to Run". From then on ▶ runs it even with another file open, with your arguments and your input file. It is saved in `.bscode/run.json`, inside the project.
+- **Live web pages:** press ▶ on an HTML file and the page opens next to the code and reloads on every change. If you start a server such as `npm run dev` in a terminal, Brasa offers to open it alongside.
 - **Your choice of window:** run in the built-in terminal or in a console window of its own (Brasa Settings).
 
 ### The Errors panel
 
 Every problem in your project, grouped by file, with filters, a plain-words explanation of what is wrong and how to fix it, and buttons for the quick fix, going to the line or searching the error online. It can open by itself when you run code that has errors.
+
+### AI, the one you choose
+
+Brasa Code has no AI of its own and sells none: it uses the assistant you install, and none of it is required.
+
+- **Your assistant, next to your code:** <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>I</kbd> opens Claude Code, Codex, Gemini CLI, OpenCode, Qwen Code or Aider beside your file. If you have none, Brasa helps you install one.
+- **AI actions:** <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>K</kbd> and you choose: explain it, look for bugs, add comments, write tests, improve it or add something. No need to know what to ask.
+- **Teach me or do it for me:** you decide whether the assistant explains and you write the code, or it writes the code for you.
+- **Checkpoints:** Brasa saves the project before every request to the assistant. <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Z</kbd> shows what changed and takes you back in one click, without knowing Git.
+- **Did your program fail?** One click sends the error to your assistant so it explains it.
+- **A new project from an idea:** describe what you want and your assistant builds it in a new folder. Or start from a small web, Python, JavaScript or C++ project.
+- **Local AI completions:** gray suggestions as you type, from a model that runs on your PC with Ollama. Free, private and offline.
+
+### Brasita and a window with character
+
+Brasita, the little flame of Brasa Code, lives in the title bar and in the empty editor: it blinks, cheers when your program works, worries when it fails and takes a nap when you are away. Below it, your streak of days coding in a row, counted only on your computer. It never covers anything and can be switched off.
+
+The editor and the panel are cards with room to breathe, tabs are pills and the icons are drawn as pixel art. In **Brasa Settings → Appearance** you choose a compact or airy layout, pill or connected tabs, where the side bar icons go, and pixel or classic icons.
+
+With no folder open, the window offers to open a folder, clone a repository, open a file or start a new project, with your recent projects one click away.
 
 ### Brasa Settings
 
@@ -129,7 +154,10 @@ Everything that matters in one place, with no account section and nothing to buy
 
 ### Looks great, day and night
 
-Nine Brasa themes (Dark, Light, Ash, Midnight, Coal, Forest, Plum, Sand and Mist) with their own syntax colors, plus Material file icons. Dialogs and notifications follow your theme too.
+Fifteen Brasa themes (Dark, Light, Ash, Midnight, Coal, Forest, Plum, Sand, Mist, Ocean, Aurora, Neon, Glacier, Sakura and Matcha) with their own syntax colors, plus Material file icons. Dialogs and notifications follow your theme too.
+
+- **Your own background image:** add your images in Brasa Settings → Appearance → Window Background and choose which one shows through the window. Brasa keeps a copy of each, so you can have several, switch between them and set how much it shows.
+- **Logos, old and new:** choose which version of each logo you see next to your files (Docker, Android, Angular, CSS, Go, Kotlin, PHP and more).
 
 <table>
   <tr>
@@ -156,12 +184,22 @@ Nine Brasa themes (Dark, Light, Ash, Midnight, Coal, Forest, Plum, Sand and Mist
 
 Every one of them can be switched on or off in **Brasa Settings**.
 
+### Fast on modest computers too
+
+- **Light Mode:** uses less CPU and memory. It removes animations, the minimap and background work, and keeps only the latest editors open.
+- **Three completion modes:** Learn (you type every character and suggestions only show when you ask), Balanced and Fast.
+- **What is using resources:** the memory and CPU of each Brasa Code process, one click away in Brasa Settings.
+
 ## Keyboard shortcuts
 
 | Shortcut | Action |
 |---|---|
 | <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>N</kbd> | Run the current file |
 | <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>J</kbd> | Brasa Settings |
+| <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>I</kbd> | Open your AI assistant |
+| <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>K</kbd> | AI actions |
+| <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Z</kbd> | Checkpoints: see changes and go back |
+| <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>N</kbd> | New project |
 | <kbd>Ctrl</kbd>+<kbd>P</kbd> | Go to a file |
 | <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>P</kbd> | Command palette |
 | <kbd>Ctrl</kbd>+<kbd>`</kbd> | Terminal |
@@ -189,13 +227,13 @@ There is none. Every feature is free, with no account and no ads.
 <details>
 <summary><b>Does Brasa Code send any data?</b></summary>
 
-Telemetry, crash reports, experiments and surveys are off. Brasa Code only goes online when you ask for something: installing an extension from Open VSX, downloading a compiler, or using Git with your own remote.
+Telemetry, crash reports, experiments and surveys are off. Brasa Code only goes online to look for updates and when you ask for something: installing an extension from Open VSX, downloading a compiler, or using Git with your own remote. If you use an AI assistant, it is that assistant that talks to its service; local completions never leave your computer.
 </details>
 
 <details>
 <summary><b>Can I use AI with it?</b></summary>
 
-Yes, if you want to. Brasa Code has no built-in paid AI, but you can install any AI extension from Open VSX or use an AI assistant in the terminal.
+Yes, if you want to. Brasa Code has no AI of its own and sells none: it opens the assistant you already use (Claude Code, Codex, Gemini CLI, OpenCode, Qwen Code or Aider) next to your code, and offers completions from a free local model. You can also install any AI extension from Open VSX. If you do not want AI, you will not see any of it.
 </details>
 
 <details>
@@ -212,7 +250,7 @@ From **Settings > Apps > Installed apps** in Windows, like any other app.
 
 ## Feedback
 
-Found a bug or have an idea? [Open an issue](https://github.com/SifG22/brasa-code/issues/new). What changed in each version is on the [Releases](https://github.com/SifG22/brasa-code/releases) page.
+Found a bug or have an idea? [Open an issue](https://github.com/SifG22/brasa-code/issues/new) or write to [support@sifg.net](mailto:support@sifg.net). What changed in each version is on the [Releases](https://github.com/SifG22/brasa-code/releases) page.
 
 ## About
 
